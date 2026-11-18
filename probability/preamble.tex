@@ -1,0 +1,174 @@
+% !TeX root = main.tex
+
+% ============================================================
+% Fonts
+% ============================================================
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+
+\setCJKmainfont{Noto Serif CJK SC}[
+  ItalicFont={AR PL KaitiM GB}
+]
+\setCJKsansfont{Noto Sans CJK SC}
+
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+% 三级标题沿用 Tufte 的斜体样式，不编号、不进入目录。
+\titleclass{\subsubsection}{straight}
+\titleformat{\subsubsection}[hang]
+  {\normalfont\normalsize\itshape}{\thesubsubsection}{1em}{}
+\titlespacing*{\subsubsection}{0pt}
+  {2.5ex plus 1ex minus .2ex}{1ex plus .2ex}
+
+% 更细的标题独占一行，避免与后续定义环境的标题连在一起。
+\titleformat{\paragraph}[block]
+  {\normalfont\normalsize\itshape}{\theparagraph}{1em}{}
+\titlespacing*{\paragraph}{0pt}
+  {2ex plus .5ex minus .2ex}{.6ex plus .2ex}
+\AddToHook{cmd/subsection/before}{\Needspace{12\baselineskip}}
+\AddToHook{cmd/subsubsection/before}{\Needspace{10\baselineskip}}
+\AddToHook{cmd/paragraph/before}{\Needspace{9\baselineskip}}
+
+% ============================================================
+% Mathematics
+% ============================================================
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{needspace}
+
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+\DeclarePairedDelimiter\set{\{}{\}}
+\DeclarePairedDelimiter\inner{\langle}{\rangle}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\indicator}{\mathbf{1}}
+\newcommand{\closure}[1]{\overline{#1}}
+\newcommand{\interior}[1]{#1^\circ}
+\newcommand{\restr}[2]{\left.#1\right|_{#2}}
+
+\DeclareMathOperator{\cl}{cl}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\esssup}{ess\,sup}
+\DeclareMathOperator{\essinf}{ess\,inf}
+\DeclareMathOperator{\sgn}{sgn}
+
+% ============================================================
+% Colours and hyperlinks
+% ============================================================
+\definecolor{ink}{HTML}{202124}
+\definecolor{accent}{HTML}{1F5D75}
+\definecolor{definitionblue}{HTML}{315F7D}
+\definecolor{exampleamber}{HTML}{8A6514}
+\definecolor{theoremgrey}{HTML}{4D5963}
+\definecolor{warningred}{HTML}{A13D35}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  citecolor=accent,
+  urlcolor=accent
+}
+
+% ============================================================
+% Lists
+% ============================================================
+\usepackage{enumitem}
+\usepackage{tabularx}
+
+\setlist[itemize]{
+  leftmargin=2em,
+  itemsep=0.2em,
+  topsep=0.35em
+}
+
+\setlist[enumerate]{
+  leftmargin=2.3em,
+  itemsep=0.2em,
+  topsep=0.35em
+}
+
+\setlist[description]{
+  itemsep=0.25em,
+  topsep=0.35em,
+  font=\normalfont
+}
+
+% ============================================================
+% Theorem-like environments
+% Kept compatible with your existing source:
+% \begin{definition}{Title}{label}
+% ============================================================
+\newcounter{statement}[section]
+\renewcommand{\thestatement}{\thesection.\arabic{statement}}
+
+\newcommand{\statementheading}[3]{%
+  \Needspace{6\baselineskip}%
+  \refstepcounter{statement}%
+  \par\addvspace{1.2em}%
+  \noindent
+  {\sffamily\bfseries\color{#3}#1~\thestatement}%
+  {\sffamily\color{ink}\enspace\textemdash\enspace#2}%
+  \par\vspace{0.35em}%
+}
+
+\newenvironment{definition}[2]
+  {\statementheading{定义}{#1}{definitionblue}\label{#2}\ignorespaces}
+  {\par\addvspace{0.5em}}
+
+\newenvironment{theorem}[2]
+  {\statementheading{定理}{#1}{theoremgrey}\label{#2}\ignorespaces}
+  {\par\addvspace{0.5em}}
+
+\newenvironment{lemma}[2]
+  {\statementheading{引理}{#1}{theoremgrey}\label{#2}\ignorespaces}
+  {\par\addvspace{0.5em}}
+
+\newenvironment{proposition}[2]
+  {\statementheading{命题}{#1}{theoremgrey}\label{#2}\ignorespaces}
+  {\par\addvspace{0.5em}}
+
+\newenvironment{corollary}[2]
+  {\statementheading{推论}{#1}{theoremgrey}\label{#2}\ignorespaces}
+  {\par\addvspace{0.5em}}
+
+\newenvironment{example}[2]
+  {\statementheading{例}{#1}{exampleamber}\label{#2}\ignorespaces}
+  {\par\addvspace{0.5em}}
+
+\newenvironment{notation}[2]
+  {\statementheading{记号}{#1}{accent}\label{#2}\ignorespaces}
+  {\par\addvspace{0.5em}}
+
+\newenvironment{warning}[2]
+  {\statementheading{注意}{#1}{warningred}\label{#2}\ignorespaces}
+  {\par\addvspace{0.5em}}
+
+\renewcommand{\proofname}{证明}
+
+% ============================================================
+% Figures
+% ============================================================
+\usepackage{graphicx}
+
+\graphicspath{{figures/}}
+
+\setsidenotefont{\normalfont\footnotesize\sffamily}
+\setcaptionfont{\normalfont\footnotesize\sffamily}
+\setmarginnotefont{\normalfont\footnotesize\sffamily}
+
+% Tufte 的 small caps / uppercase 机制不适用于中文标题和数学标签。
+\renewcommand{\allcaps}[1]{#1}
+\renewcommand{\smallcaps}[1]{#1}

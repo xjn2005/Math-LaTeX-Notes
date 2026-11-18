@@ -1,0 +1,211 @@
+% !TeX root = ../main.tex
+
+\section{大数定律和中心极限定理}
+\label{sec:limit-theorems}
+
+\subsection{前置知识}
+
+\subsubsection{马尔可夫不等式}
+
+\begin{theorem}{马尔可夫不等式}{thm:markov-inequality}
+设非负随机变量 \(X\) 满足 \(E(X)<+\infty\)，则对于任意 \(\eps>0\)，有
+\[
+  P(X\ge\eps)\le\frac{E(X)}{\eps}.
+\]
+\end{theorem}
+
+\subsubsection{广义马尔可夫不等式}
+
+\begin{corollary}{广义马尔可夫不等式}{cor:generalized-markov}
+设随机变量 \(X\) 满足 \(E(|X|^k)<+\infty\)，其中 \(k>0\)，则对于任意 \(\eps>0\)，有
+\[
+  P(|X|\ge\eps)\le\frac{E(|X|^k)}{\eps^k}.
+\]
+\end{corollary}
+
+它给出了随机变量绝对值超过阈值的概率上界。
+
+\subsubsection{切比雪夫不等式}
+
+\begin{theorem}{切比雪夫不等式}{thm:chebyshev-inequality}
+设随机变量 \(X\) 的期望为 \(E(X)=\mu\)，方差为
+\(D(X)=\sigma^2<+\infty\)，则对于任意 \(\eps>0\)，有
+\[
+  P(|X-\mu|\ge\eps)\le\frac{\sigma^2}{\eps^2}.
+\]
+等价地，
+% 由补事件的概率只能推出大于等于。
+\[
+  P(|X-\mu|<\eps)\ge1-\frac{\sigma^2}{\eps^2}.
+\]
+\end{theorem}
+
+切比雪夫不等式给出了随机变量偏离其期望的概率上界。
+
+\subsubsection{依概率收敛}
+
+\begin{definition}{依概率收敛}{def:convergence-in-probability}
+设 \(Y_1,Y_2,\ldots\) 与 \(X\) 是同一概率空间上的随机变量。
+若对任意 \(\eps>0\)，都有
+\[
+  \lim_{n\to\infty}P(|Y_n-X|\ge\eps)=0,
+\]
+或等价地，
+\[
+  \lim_{n\to\infty}P(|Y_n-X|<\eps)=1,
+\]
+则称随机变量序列 \(Y_1,Y_2,\ldots\) \textbf{依概率收敛}于 \(X\)，记为
+\[
+  Y_n\xrightarrow{P}X\qquad(n\to\infty).
+\]
+\end{definition}
+
+\subsection{大数定律}
+
+\subsubsection{弱大数定律}
+
+\begin{definition}{弱大数定律}{def:weak-law}
+设随机变量序列 \(X_1,X_2,\ldots\) 的期望均存在。记
+\[
+  \overline X_n=\frac1n\sum_{k=1}^{n}X_k,\qquad
+  m_n=\frac1n\sum_{k=1}^{n}E(X_k).
+\]
+若对于任意 \(\eps>0\)，有
+\[
+  \lim_{n\to\infty}P(|\overline X_n-m_n|<\eps)=1,
+\]
+则称该序列满足\textbf{弱大数定律}。
+\end{definition}
+
+当 \(n\to\infty\) 时，样本均值与其期望之差落在任意给定邻域内的概率趋于 \(1\)。
+
+\subsubsection{伯努利大数定律}
+
+\begin{theorem}{伯努利大数定律}{thm:bernoulli-law}
+设进行 \(n\) 次相互独立的伯努利试验，事件 \(A\) 在每次试验中发生的概率均为 \(p\)，
+\(n_A\) 表示事件 \(A\) 发生的次数。则对任意 \(\eps>0\)，有
+\[
+  \lim_{n\to\infty}P\left(\left|\frac{n_A}{n}-p\right|\ge\eps\right)=0,
+\]
+或等价地，
+\[
+  \lim_{n\to\infty}P\left(\left|\frac{n_A}{n}-p\right|<\eps\right)=1.
+\]
+\end{theorem}
+
+即事件 \(A\) 在 \(n\) 次试验中发生的\textbf{频率} \(n_A/n\)，
+依概率收敛于它在一次试验中发生的\textbf{概率} \(p\)。
+
+\subsubsection{切比雪夫大数定律}
+
+\begin{theorem}{切比雪夫大数定律}{thm:chebyshev-law}
+设随机变量序列 \(X_1,X_2,\ldots\) 的均值和方差均存在，且满足：
+\begin{enumerate}
+  \item \textbf{两两不相关}：\(\operatorname{Cov}(X_i,X_j)=0\)，\(i\ne j\)。
+  \item \textbf{方差有共同上界}：存在有限常数 \(\sigma^2\)，使
+  \[
+    D(X_k)=\sigma_k^2\le\sigma^2,\qquad k=1,2,\ldots.
+  \]
+\end{enumerate}
+则该序列满足弱大数定律。记 \(E(X_k)=\mu_k\)，对任意 \(\eps>0\)，有
+\[
+  \lim_{n\to\infty}
+  P\left(\left|\frac1n\sum_{k=1}^{n}(X_k-\mu_k)\right|<\eps\right)=1.
+\]
+\end{theorem}
+
+\subsubsection{辛钦大数定律}
+
+\begin{theorem}{辛钦大数定律}{thm:khinchin-law}
+设随机变量序列 \(X_1,X_2,\ldots\) 满足：
+\begin{enumerate}
+  \item 独立同分布。
+  \item \(E(|X_1|)<+\infty\)，记 \(E(X_k)=\mu\)，\(k=1,2,\ldots\)。
+\end{enumerate}
+则该序列满足弱大数定律。对任意 \(\eps>0\)，有
+\[
+  \lim_{n\to\infty}
+  P\left(\left|\frac1n\sum_{k=1}^{n}X_k-\mu\right|<\eps\right)=1.
+\]
+\end{theorem}
+
+\subsubsection{马尔可夫大数定律}
+
+\begin{theorem}{马尔可夫大数定律}{thm:markov-law}
+设随机变量序列 \(X_1,X_2,\ldots\) 的均值和方差均存在，且满足
+\begin{align*}
+  D\left(\frac1n\sum_{k=1}^{n}X_k\right)
+  &=\frac1{n^2}D\left(\sum_{k=1}^{n}X_k\right)\\
+  &\longrightarrow0\qquad(n\to\infty).
+\end{align*}
+则该序列满足弱大数定律。对任意 \(\eps>0\)，有
+\[
+  \lim_{n\to\infty}
+  P\left(\left|\frac1n\sum_{k=1}^{n}\bigl(X_k-E(X_k)\bigr)\right|<\eps\right)=1.
+\]
+\end{theorem}
+
+\subsection{中心极限定理}
+
+\subsubsection{独立同分布的中心极限定理}
+
+\begin{theorem}{独立同分布的中心极限定理}{thm:iid-central-limit}
+设 \(X_1,X_2,\ldots\) 为独立同分布的随机变量序列，且
+\[
+  E(X_k)=\mu,\qquad D(X_k)=\sigma^2,\qquad0<\sigma^2<+\infty.
+\]
+记随机变量和的标准化形式为
+\[
+  Y_n=\frac{\sum_{k=1}^{n}X_k-n\mu}{\sqrt n\,\sigma}.
+\]
+则对任意 \(y\in\R\)，有
+\begin{align*}
+  \lim_{n\to\infty}P(Y_n\le y)
+  &=\Phi(y)\\
+  &=\frac1{\sqrt{2\pi}}\int_{-\infty}^{y}\mathrm e^{-t^2/2}\dd t.
+\end{align*}
+即
+\[
+  Y_n\xrightarrow{\mathcal D}N(0,1).
+\]
+\end{theorem}
+
+\marginnote{\(Y_n\xrightarrow{\mathcal D}N(0,1)\) 表示依分布收敛：
+  \(Y_n\) 的分布函数在每个实数处收敛到标准正态分布函数。}
+
+因此，当 \(n\) 充分大时，\(\sum_{k=1}^{n}X_k\) 的分布可以用
+\(N(n\mu,n\sigma^2)\) 近似，从而
+\[
+  P\left(\sum_{k=1}^{n}X_k\le x\right)
+  \approx\Phi\left(\frac{x-n\mu}{\sqrt n\,\sigma}\right).
+\]
+
+\subsubsection{棣莫弗—拉普拉斯中心极限定理}
+
+\begin{corollary}{棣莫弗—拉普拉斯中心极限定理}{cor:de-moivre-laplace}
+设 \(Y_n\sim B(n,p)\)，其中 \(0<p<1\)，\(n=1,2,\ldots\)，则
+\[
+  \frac{Y_n-np}{\sqrt{np(1-p)}}\xrightarrow{\mathcal D}N(0,1).
+\]
+\end{corollary}
+
+\subsubsection{用频率估计概率}
+
+设进行 \(n\) 次相互独立的伯努利试验，\(\eta_n\) 表示成功次数，
+成功概率为 \(p\)，其中 \(0<p<1\)，记 \(q=1-p\)。
+切比雪夫不等式可以给出概率界。当 \(n\) 足够大时，中心极限定理可给出频率的渐近正态近似。
+但在 \(n\) 较小或 \(p\) 接近 \(0,1\) 时，不一定更精确。
+
+为便于书写，记
+\[
+  Z_n=\frac{\eta_n-np}{\sqrt{npq}},\qquad
+  c_n=\eps\sqrt{\frac{n}{pq}}.
+\]
+于是有
+\begin{align*}
+  P\left(\left|\frac{\eta_n}{n}-p\right|<\eps\right)
+  &=P\left(\left|\frac{\eta_n-np}{n}\right|<\eps\right)\\
+  &=P(-c_n<Z_n<c_n)\\
+  &\approx\Phi(c_n)-\Phi(-c_n)\\
+  &=2\Phi\left(\eps\sqrt{\frac{n}{pq}}\right)-1.
+\end{align*}

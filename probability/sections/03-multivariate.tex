@@ -1,0 +1,502 @@
+% !TeX root = ../main.tex
+
+\section{多维随机变量及其分布}
+\label{sec:multivariate}
+
+\subsection{二维随机变量}
+
+\subsubsection{二维随机变量及其联合分布函数}
+
+\begin{definition}{二维随机变量}{def:multivariate-vector}
+设 \((\Omega,\mathcal F,P)\) 为概率空间。若 \(X\) 和 \(Y\) 都是定义在该概率空间上的随机变量，则称有序对 \((X,Y)\) 为该概率空间上的\textbf{二维随机变量}。对于任意 \(\omega\in\Omega\)，它的取值为
+\[
+  \bigl(X(\omega),Y(\omega)\bigr)\in\R^2.
+\]
+\end{definition}
+
+\begin{definition}{联合分布函数}{def:multivariate-cdf}
+二维随机变量 \((X,Y)\) 的联合分布函数定义为
+\begin{align*}
+  F(x,y)
+  &=P\bigl(\{X\le x\}\cap\{Y\le y\}\bigr)\\
+  &=P(X\le x,Y\le y),\qquad x,y\in\R.
+\end{align*}
+\end{definition}
+
+\begin{proposition}{联合分布函数的性质}{prop:multivariate-cdf}
+\begin{enumerate}
+  \item \(0\le F(x,y)\le1\)。以无穷端点表示相应极限，则
+  \begin{gather*}
+    F(-\infty,y)=F(x,-\infty)=0,\\
+    F(-\infty,-\infty)=0,\qquad F(+\infty,+\infty)=1.
+  \end{gather*}
+  \item 固定其中一个变量，\(F\) 关于另一个变量单调不减。
+  \item 固定其中一个变量，\(F\) 关于另一个变量右连续，即
+  \[
+    F(x+0,y)=F(x,y),\qquad F(x,y+0)=F(x,y).
+  \]
+  \item 对任意实数 \(a<b\)、\(c<d\)，矩形区域的概率为
+  \begin{align*}
+    &P(a<X\le b,c<Y\le d)\\
+    &\quad=F(b,d)-F(a,d)-F(b,c)+F(a,c)\ge0.
+  \end{align*}
+  \item 对平面右上角的无穷区域，应用容斥公式：
+  \begin{align*}
+    P(X>a,Y>c)
+    &=P(a<X<+\infty,c<Y<+\infty)\\
+    &=1-F(+\infty,c)-F(a,+\infty)\\
+    &\quad+F(a,c).
+  \end{align*}
+\end{enumerate}
+\end{proposition}
+
+\marginnote{右上区域的补集是 \(\{X\le a\}\cup\{Y\le c\}\)，因此其概率一般不等于 \(1-F(a,c)\)。将平面分为四个区域，这里的容斥公式正是扣除其余三个区域。}
+
+\begin{definition}{边缘分布函数}{def:multivariate-marginal-cdf}
+设 \((X,Y)\) 的联合分布函数为 \(F(x,y)\)，其分量各自的分布函数称为关于 \(X\)、\(Y\) 的\textbf{边缘分布函数}，分别记作 \(F_X\)、\(F_Y\)。有
+\begin{align*}
+  F_X(x)&=P(X\le x)=F(x,+\infty),\\
+  F_Y(y)&=P(Y\le y)=F(+\infty,y).
+\end{align*}
+\end{definition}
+
+\subsubsection{二维离散型随机变量}
+
+\begin{definition}{二维离散型随机变量与联合分布列}{def:multivariate-pmf}
+若 \((X,Y)\) 在平面上的所有可能取值为有限对或可列无穷对，则称它为\textbf{二维离散型随机变量}。设其可能取值为
+\[
+  (x_i,y_j),\qquad i,j=1,2,\ldots,
+\]
+记
+\[
+  p_{ij}=P(X=x_i,Y=y_j),
+\]
+则称 \(\{p_{ij}\}\) 为 \((X,Y)\) 的\textbf{联合分布列}。
+\[
+\begin{array}{c|ccccc}
+  X\backslash Y&y_1&y_2&\cdots&y_j&\cdots\\ \hline
+  x_1&p_{11}&p_{12}&\cdots&p_{1j}&\cdots\\
+  x_2&p_{21}&p_{22}&\cdots&p_{2j}&\cdots\\
+  \vdots&\vdots&\vdots&&\vdots&\\
+  x_i&p_{i1}&p_{i2}&\cdots&p_{ij}&\cdots\\
+  \vdots&\vdots&\vdots&&\vdots&
+\end{array}
+\]
+未实际取到的点可令 \(p_{ij}=0\)。
+\end{definition}
+
+\begin{proposition}{联合分布列的性质}{prop:multivariate-pmf}
+联合分布列满足非负性和规范性：
+\[
+  p_{ij}\ge0,\qquad \sum_i\sum_j p_{ij}=1.
+\]
+反之，任何满足这两个条件的数列都可以作为某个二维离散型随机变量的联合分布列。
+\end{proposition}
+
+\paragraph{由分布列求分布函数}
+二维离散型随机变量的分布函数与分布列互相确定，且
+\begin{align*}
+  F(x,y)&=P(X\le x,Y\le y)\\
+  &=\sum_{\substack{x_i\le x\\y_j\le y}}P(X=x_i,Y=y_j)\\
+  &=\sum_{\substack{x_i\le x\\y_j\le y}}p_{ij}.
+\end{align*}
+
+\begin{definition}{边缘分布列}{def:multivariate-marginal-pmf}
+关于 \(X\) 和 \(Y\) 的边缘分布列分别为
+\begin{align*}
+  P(X=x_i)&=\sum_jp_{ij}=:p_{i\bullet},\quad i=1,2,\ldots,\\
+  P(Y=y_j)&=\sum_ip_{ij}=:p_{\bullet j},\quad j=1,2,\ldots.
+\end{align*}
+\end{definition}
+
+\subsubsection{二维连续型随机变量}
+
+\begin{definition}{二维连续型随机变量与联合密度}{def:multivariate-density}
+若存在二元非负可积函数 \(f(x,y)\)，使 \((X,Y)\) 的联合分布函数满足
+% 积分微分次序与上下限对应，内层变量为 v。
+\[
+  F(x,y)=\int_{-\infty}^x\int_{-\infty}^y
+  f(u,v)\dd v\dd u,
+\]
+则称 \((X,Y)\) 为\textbf{二维连续型随机变量}，\(f\) 为其\textbf{联合概率密度函数}。
+\end{definition}
+
+\begin{proposition}{联合概率密度的性质}{prop:multivariate-density}
+\begin{enumerate}
+  \item 非负性：\(f(x,y)\ge0\)，\((x,y)\in\R^2\)。
+  \item 规范性：
+  \[
+    \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}
+    f(x,y)\dd x\dd y=1.
+  \]
+  \item 对任意可测区域 \(D\)，有
+  \[
+    P\bigl((X,Y)\in D\bigr)=\iint_D f(x,y)\dd x\dd y.
+  \]
+  \item 在 \(f\) 的连续点处，
+  \[
+    \frac{\partial^2 F}{\partial x\,\partial y}=f(x,y).
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{definition}{边缘概率密度}{def:multivariate-marginal-density}
+\((X,Y)\) 关于两个分量的边缘概率密度为
+\begin{align*}
+  f_X(x)&=\int_{-\infty}^{+\infty}f(x,y)\dd y,\\
+  f_Y(y)&=\int_{-\infty}^{+\infty}f(x,y)\dd x.
+\end{align*}
+已知联合分布可以求出边缘分布，反过来一般不能唯一确定联合分布。
+\end{definition}
+
+\paragraph{常用连续型二维随机变量分布}
+
+\begin{definition}{二维均匀分布}{def:multivariate-uniform}
+设 \(G\) 是面积为 \(A_G\) 的有界可测平面区域，其中 \(0<A_G<+\infty\)。若
+\[
+  f(x,y)=\begin{cases}
+    \dfrac{1}{A_G},&(x,y)\in G,\\[4pt]
+    0,&\text{其他},
+  \end{cases}
+\]
+则称 \((X,Y)\) 服从 \(G\) 上的\textbf{均匀分布}，记为 \((X,Y)\sim U(G)\)。
+\end{definition}
+
+\begin{definition}{二维正态分布}{def:multivariate-normal}
+% 二维正态分布的定义域为 R^2。
+设 \(\mu_1,\mu_2\in\R\)、\(\sigma_1,\sigma_2>0\)、\(-1<\rho<1\)。记
+\[
+  s=\frac{x-\mu_1}{\sigma_1},\qquad
+  t=\frac{y-\mu_2}{\sigma_2}.
+\]
+若 \((X,Y)\) 在 \(\R^2\) 上的联合密度为
+\[
+  f(x,y)=\frac{\exp\!\left\{-\dfrac{s^2-2\rho st+t^2}
+      {2(1-\rho^2)}\right\}}
+    {2\pi\sigma_1\sigma_2\sqrt{1-\rho^2}},
+\]
+则称其服从\textbf{二维正态分布}，记为
+\[
+  (X,Y)\sim N(\mu_1,\sigma_1^2,\mu_2,\sigma_2^2,\rho).
+\]
+\end{definition}
+
+% 正态边缘不意味着两分量独立。
+\marginnote{二维正态分布的边缘分布分别为 \(X\sim N(\mu_1,\sigma_1^2)\)、\(Y\sim N(\mu_2,\sigma_2^2)\)。两分量相互独立当且仅当 \(\rho=0\)。}
+
+\subsection{二维随机变量的条件分布}
+
+\subsubsection{二维离散型随机变量的条件分布}
+
+\begin{definition}{条件分布列}{def:multivariate-conditional-pmf}
+设 \((X,Y)\) 为二维离散型随机变量，联合分布列为 \(\{p_{ij}\}\)。
+\begin{itemize}
+  \item 对固定的 \(j\)，若 \(P(Y=y_j)=p_{\bullet j}>0\)，则在 \(Y=y_j\) 条件下 \(X\) 的条件分布列为
+  \begin{align*}
+    P(X=x_i\mid Y=y_j)
+    &=\frac{P(X=x_i,Y=y_j)}{P(Y=y_j)}\\
+    &=\frac{p_{ij}}{p_{\bullet j}},\qquad i=1,2,\ldots.
+  \end{align*}
+  \item 对固定的 \(i\)，若 \(P(X=x_i)=p_{i\bullet}>0\)，则在 \(X=x_i\) 条件下 \(Y\) 的条件分布列为
+  \begin{align*}
+    P(Y=y_j\mid X=x_i)
+    &=\frac{P(X=x_i,Y=y_j)}{P(X=x_i)}\\
+    &=\frac{p_{ij}}{p_{i\bullet}},\qquad j=1,2,\ldots.
+  \end{align*}
+\end{itemize}
+\end{definition}
+
+\marginnote{表格中固定 \(Y=y_j\) 后沿该列求和，得到 \(p_{\bullet j}\)。固定 \(X=x_i\) 后沿该行求和，得到 \(p_{i\bullet}\)。}
+
+\begin{proposition}{离散条件分布的性质}{prop:multivariate-conditional-pmf}
+\begin{enumerate}
+  \item 当 \(p_{\bullet j}>0\) 时，\(P(X=x_i\mid Y=y_j)\ge0\)。
+  \item 当 \(p_{\bullet j}>0\) 时，
+  \begin{align*}
+    \sum_iP(X=x_i\mid Y=y_j)
+    &=\sum_i\frac{p_{ij}}{p_{\bullet j}}\\
+    &=\frac{1}{p_{\bullet j}}\sum_ip_{ij}=1.
+  \end{align*}
+  \item 乘法公式：当 \(p_{\bullet j}>0\) 时，
+  \begin{align*}
+    &P(X=x_i,Y=y_j)\\
+    &\qquad=P(Y=y_j)P(X=x_i\mid Y=y_j).
+  \end{align*}
+  \item 全概率公式：
+  \begin{align*}
+    P(X=x_i)
+    &=\sum_{j:\,p_{\bullet j}>0}P(Y=y_j)\\
+    &\qquad\qquad\cdot P(X=x_i\mid Y=y_j).
+  \end{align*}
+\end{enumerate}
+\end{proposition}
+
+\subsubsection{二维连续型随机变量的条件分布}
+
+设 \((X,Y)\) 的联合概率密度为 \(f(x,y)\)，边缘概率密度分别为 \(f_X(x)\) 和 \(f_Y(y)\)。
+
+\begin{warning}{零概率事件的条件分布}{warn:multivariate-zero-conditioning}
+对连续型随机变量，通常有 \(P(Y=y)=0\)，因此不能直接用条件概率的比值公式定义“在 \(Y=y\) 条件下”的分布，而是通过联合概率密度来定义。
+\end{warning}
+
+\begin{definition}{条件概率密度}{def:multivariate-conditional-density}
+当 \(0<f_Y(y)<+\infty\) 时，定义
+\[
+  f_{X\mid Y}(x\mid y)=\frac{f(x,y)}{f_Y(y)},\qquad x\in\R,
+\]
+称为在 \(Y=y\) 条件下 \(X\) 的\textbf{条件概率密度}。同理，当 \(0<f_X(x)<+\infty\) 时，定义
+\[
+  f_{Y\mid X}(y\mid x)=\frac{f(x,y)}{f_X(x)},\qquad y\in\R.
+\]
+\end{definition}
+
+直观上，\(f_{X\mid Y}(x\mid y)\) 是联合密度在 \(Y=y\) 处的“横截面”，除以 \(f_Y(y)\) 后成为归一化密度函数。
+
+\begin{definition}{条件分布函数}{def:multivariate-conditional-cdf}
+在相应边缘密度为正且有限时，条件分布函数为
+\begin{align*}
+  F_{X\mid Y}(x\mid y)
+  &=P(X\le x\mid Y=y)\\
+  &=\int_{-\infty}^x f_{X\mid Y}(u\mid y)\dd u,\\
+  F_{Y\mid X}(y\mid x)
+  &=\int_{-\infty}^y f_{Y\mid X}(v\mid x)\dd v.
+\end{align*}
+\end{definition}
+
+\begin{proposition}{连续条件分布的基本性质}{prop:multivariate-conditional-density}
+\begin{enumerate}
+  \item 对满足 \(0<f_Y(y)<+\infty\) 的 \(y\)，
+  \[
+    f_{X\mid Y}(x\mid y)\ge0,\qquad
+    \int_{-\infty}^{+\infty}f_{X\mid Y}(x\mid y)\dd x=1.
+  \]
+  \item 在相应条件密度有定义处，联合密度可分解为
+  \begin{align*}
+    f(x,y)&=f_Y(y)f_{X\mid Y}(x\mid y)\\
+    &=f_X(x)f_{Y\mid X}(y\mid x).
+  \end{align*}
+  \item 边缘密度可由条件密度求出：
+  \begin{align*}
+    f_X(x)&=\int_{-\infty}^{+\infty}
+      f_{X\mid Y}(x\mid y)f_Y(y)\dd y,\\
+    f_Y(y)&=\int_{-\infty}^{+\infty}
+      f_{Y\mid X}(y\mid x)f_X(x)\dd x.
+  \end{align*}
+  在边缘密度为零的点，相应被积函数取零。
+  \item 当两个边缘密度均为正且有限时，贝叶斯公式为
+  \[
+    f_{X\mid Y}(x\mid y)
+    =\frac{f_{Y\mid X}(y\mid x)f_X(x)}{f_Y(y)}.
+  \]
+\end{enumerate}
+\end{proposition}
+
+\subsection{二维随机变量的独立性}
+
+\begin{definition}{随机变量相互独立}{def:multivariate-independence}
+若对任意 \(x,y\in\R\)，都有
+\[
+  P(X\le x,Y\le y)=P(X\le x)P(Y\le y),
+\]
+即 \(F(x,y)=F_X(x)F_Y(y)\)，则称随机变量 \(X\)、\(Y\)\textbf{相互独立}。
+\end{definition}
+
+\begin{proposition}{独立性的判定}{prop:multivariate-independence}
+\begin{itemize}
+  \item 对离散型随机变量，独立的充要条件为对所有 \(i,j\) 都有
+  \[
+    P(X=x_i,Y=y_j)=P(X=x_i)P(Y=y_j).
+  \]
+  \item 对具有联合密度的连续型随机变量，独立的充要条件为几乎处处有
+  \[
+    f(x,y)=f_X(x)f_Y(y).
+  \]
+\end{itemize}
+\end{proposition}
+
+\begin{theorem}{联合密度的乘积分解}{thm:multivariate-factorization}
+若联合概率密度在整个平面上可写成两个非负可测函数的乘积，即几乎处处有
+\[
+  f(x,y)=r(x)g(y),
+\]
+则 \(X\)、\(Y\) 相互独立。
+\end{theorem}
+
+\marginnote{乘积分解须包含取值区域的限制。仅在一个非矩形区域内能把公式写成乘积，并不足以说明独立。}
+
+\begin{proposition}{独立性的性质}{prop:multivariate-independent-transform}
+\begin{enumerate}
+  \item 若 \(X\)、\(Y\) 相互独立，则条件密度等于对应边缘密度：
+  \begin{align*}
+    f_{X\mid Y}(x\mid y)&=f_X(x),\quad 0<f_Y(y)<+\infty,\\
+    f_{Y\mid X}(y\mid x)&=f_Y(y),\quad 0<f_X(x)<+\infty.
+  \end{align*}
+  上述等式按密度的几乎处处意义理解。
+  \item 设 \(X\)、\(Y\) 相互独立，\(u(x)\)、\(v(y)\) 为连续函数，则
+  \[
+    U=u(X),\qquad V=v(Y)
+  \]
+  也相互独立。
+\end{enumerate}
+\end{proposition}
+
+\subsection{多维随机变量函数的分布}
+
+\subsubsection{多维离散型随机变量函数的分布}
+
+设 \((X,Y)\) 的联合分布列为
+\[
+  P(X=x_i,Y=y_j)=p_{ij},\qquad i,j=1,2,\ldots,
+\]
+\(g(x,y)\) 为二元函数，令 \(Z=g(X,Y)\)。若 \(Z\) 的全部不同取值为 \(z_k\)，则应把所有映射到同一 \(z_k\) 的点的概率相加：
+\begin{align*}
+  P(Z=z_k)&=P\bigl(g(X,Y)=z_k\bigr)\\
+  &=\sum_{(i,j):\,g(x_i,y_j)=z_k}
+    P(X=x_i,Y=y_j),\\
+  &\hspace{6em}k=1,2,\ldots.
+\end{align*}
+
+特别地，若 \(X,Y\) 均取非负整数值，令 \(Z=X+Y\)，则
+% 有限求和公式要求 X、Y 为非负整数值。
+\begin{align*}
+  P(Z=r)&=P(X+Y=r)\\
+  &=\sum_{i=0}^rP(X=i,Y=r-i),\qquad r=0,1,\ldots.
+\end{align*}
+
+\begin{proposition}{离散卷积公式}{prop:multivariate-discrete-convolution}
+若非负整数值随机变量 \(X\)、\(Y\) 相互独立，且
+\[
+  P(X=k)=a_k,\qquad P(Y=k)=b_k,\qquad k=0,1,\ldots,
+\]
+则 \(Z=X+Y\) 的分布列为
+\begin{align*}
+  P(Z=r)&=\sum_{i=0}^rP(X=i)P(Y=r-i)\\
+  &=\sum_{i=0}^r a_i b_{r-i},\qquad r=0,1,\ldots.
+\end{align*}
+\end{proposition}
+
+\begin{corollary}{泊松分布与二项分布的可加性}{cor:multivariate-additivity}
+\begin{enumerate}
+  \item 若 \(X\)、\(Y\) 相互独立，且
+  \[
+    X\sim P(\lambda_1),\qquad Y\sim P(\lambda_2),
+  \]
+  则
+  \[
+    X+Y\sim P(\lambda_1+\lambda_2).
+  \]
+  \item 若 \(X\)、\(Y\) 相互独立，且
+  \[
+    X\sim B(n,p),\qquad Y\sim B(m,p),
+  \]
+  则
+  \[
+    X+Y\sim B(n+m,p).
+  \]
+\end{enumerate}
+\end{corollary}
+
+\subsubsection{多维连续型随机变量函数的分布}
+
+设 \((X,Y)\) 的联合概率密度为 \(f(x,y)\)，\(g(x,y)\) 为可测二元函数，令 \(Z=g(X,Y)\)。其分布函数为
+\begin{align*}
+  F_Z(z)&=P(Z\le z)=P\bigl(g(X,Y)\le z\bigr)\\
+  &=\iint_{g(x,y)\le z}f(x,y)\dd x\dd y.
+\end{align*}
+若存在非负可积函数 \(f_Z\)，使
+\[
+  F_Z(z)=\int_{-\infty}^z f_Z(u)\dd u,
+\]
+则 \(Z\) 具有概率密度，并且几乎处处有
+\[
+  f_Z(z)=F'_Z(z).
+\]
+
+\paragraph{和的分布}
+令 \(Z=X+Y\)，则
+\begin{align*}
+  f_Z(z)&=\int_{-\infty}^{+\infty}f(x,z-x)\dd x\\
+  &=\int_{-\infty}^{+\infty}f(z-y,y)\dd y.
+\end{align*}
+若 \(X\)、\(Y\) 相互独立，则
+\begin{align*}
+  f_Z(z)&=\int_{-\infty}^{+\infty}f_X(x)f_Y(z-x)\dd x\\
+  &=\int_{-\infty}^{+\infty}f_X(z-y)f_Y(y)\dd y\\
+  &=:(f_X*f_Y)(z).
+\end{align*}
+函数 \(f_Z\) 称为函数 \(f_X\) 与 \(f_Y\) 的\textbf{卷积}。
+
+\paragraph{线性函数的分布}
+更一般地，令 \(Z=aX+bY+c\)，其中 \(a,b,c\) 为常数，且 \(a,b\ne0\)，则
+\begin{align*}
+  f_Z(z)&=\frac{1}{|b|}\int_{-\infty}^{+\infty}
+    f\!\left(t,\frac{z-at-c}{b}\right)\dd t\\
+  &=\frac{1}{|a|}\int_{-\infty}^{+\infty}
+    f\!\left(\frac{z-bt-c}{a},t\right)\dd t.
+\end{align*}
+
+\paragraph{商的分布}
+设 \(P(Y=0)=0\)，令 \(Z=X/Y\)。按 \(Y\) 的正负分开积分，得到
+\begin{align*}
+  F_Z(z)&=P\!\left(\frac XY\le z\right)\\
+  &=\iint_{x/y\le z}f(x,y)\dd x\dd y\\
+  &=\iint_{\substack{x\le yz\\y>0}}f(x,y)\dd x\dd y\\
+  &\quad+\iint_{\substack{x\ge yz\\y<0}}f(x,y)\dd x\dd y\\
+  &=\int_0^{+\infty}\int_{-\infty}^{yz}f(x,y)\dd x\dd y\\
+  &\quad+\int_{-\infty}^0\int_{yz}^{+\infty}f(x,y)\dd x\dd y.
+\end{align*}
+其概率密度为
+\[
+  f_Z(z)=\int_{-\infty}^{+\infty}f(yz,y)|y|\dd y.
+\]
+若 \(X\)、\(Y\) 相互独立，则
+\[
+  f_Z(z)=\int_{-\infty}^{+\infty}f_X(yz)f_Y(y)|y|\dd y.
+\]
+
+\paragraph{平方和的分布}
+令 \(Z=X^2+Y^2\)。为了便于书写，记
+\[
+  q_z(\theta)=f(\sqrt z\cos\theta,\sqrt z\sin\theta),\qquad z\ge0.
+\]
+则其概率密度为
+\[
+  f_Z(z)=\begin{cases}
+    0,&z<0,\\[4pt]
+    \dfrac12\displaystyle\int_0^{2\pi}q_z(\theta)\dd\theta,&z\ge0.
+  \end{cases}
+\]
+
+\begin{theorem}{二维变量代换公式}{thm:multivariate-change-of-variables}
+设 \((X,Y)\) 的概率密度为 \(f_{XY}(x,y)\)，构造新的二维随机变量
+\[
+  \begin{cases}
+    U=\varphi(X,Y),\\
+    V=\psi(X,Y).
+  \end{cases}
+\]
+在 \((X,Y)\) 的取值区域上，设变换
+\[
+  \begin{cases}
+    u=\varphi(x,y),\\
+    v=\psi(x,y)
+  \end{cases}
+\]
+一一对应，存在唯一的连续可微反函数
+\[
+  \begin{cases}
+    x=h(u,v),\\
+    y=k(u,v),
+  \end{cases}
+\]
+并且反变换的雅可比行列式
+\[
+  J=\frac{\partial(x,y)}{\partial(u,v)}
+  =\begin{vmatrix}h_u&h_v\\k_u&k_v\end{vmatrix}\ne0.
+\]
+则在变换后的取值区域内，
+\[
+  f_{UV}(u,v)=f_{XY}\bigl(h(u,v),k(u,v)\bigr)|J|,
+\]
+区域外密度为零。
+\end{theorem}

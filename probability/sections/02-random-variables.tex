@@ -1,0 +1,488 @@
+% !TeX root = ../main.tex
+
+\section{随机变量及其分布}
+\label{sec:random-variables}
+
+\subsection{随机变量及其分布函数}
+
+\subsubsection{随机变量}
+
+\begin{definition}{随机变量}{def:random-variable}
+设 \((\Omega,\mathcal F,P)\) 为概率空间。若函数
+\(X:\Omega\to\R\) 满足：对任意实数 \(x\)，集合
+\[
+  \set{\omega\in\Omega:X(\omega)\le x}\in\mathcal F,
+\]
+则称 \(X\) 为该概率空间上的\textbf{随机变量}。
+\end{definition}
+
+\marginnote{关于随机变量的本质，可参阅
+\href{https://www.zhihu.com/question/43721834/answer/2062925027457098619}{补充回答}。}
+
+\subsubsection{随机变量的分布函数}
+
+\begin{definition}{分布函数}{def:distribution-function}
+设 \(X\) 为随机变量。对任意实数 \(x\)，定义其\textbf{分布函数}为
+\[
+  F(x)=P(X\le x),\qquad x\in\R.
+\]
+为了区分不同随机变量，有时记作 \(F_X(x)\)。
+\end{definition}
+
+\begin{proposition}{分布函数的性质}{prop:distribution-function}
+分布函数具有下列性质。
+\begin{enumerate}
+  \item 单调不减：若 \(x_1<x_2\)，则 \(F(x_1)\le F(x_2)\)。
+  \item \(0\le F(x)\le1\)，且
+  \[
+    \lim_{x\to+\infty}F(x)=1,\qquad
+    \lim_{x\to-\infty}F(x)=0.
+  \]
+  \item 右连续：对任意 \(x\in\R\)，有
+  \[
+    F(x+0)=F(x).
+  \]
+  \item 可以用分布函数表示概率：
+  \begin{align*}
+    P(X\le x_0)&=F(x_0),\\
+    P(X<x_0)&=\lim_{\Delta x\to0_+}P(X\le x_0-\Delta x)\\
+      &=\lim_{\Delta x\to0_+}F(x_0-\Delta x)\\
+      &=F(x_0-0),\\
+    P(X=x_0)&=F(x_0)-F(x_0-0),\\
+    P(a<X\le b)&=F(b)-F(a),\qquad a<b.
+  \end{align*}
+\end{enumerate}
+\end{proposition}
+
+\subsection{离散型随机变量及其分布列}
+
+\subsubsection{离散型随机变量概率分布}
+
+\begin{definition}{离散型随机变量与分布列}{def:discrete-random-variable}
+若随机变量 \(X\) 的可能取值只有有限个或可列无穷多个，则称其为
+\textbf{离散型随机变量}。设其全部不同的可能取值为
+\(x_k\)，则 \(X\) 的\textbf{分布列}为
+\[
+  P(X=x_k)=p_k,\qquad k=1,2,\ldots.
+\]
+有限个取值时，只需保留有限项。
+\end{definition}
+
+% 一般可列支撑未必能按严格递增顺序编号。
+若这些取值可以按大小依次排列，可记为 \(x_1<x_2<\cdots\)。
+一般情形只要求枚举全部取值。
+
+\begin{proposition}{分布列的性质}{prop:probability-mass-function}
+离散型随机变量的分布列满足
+\[
+  p_k\ge0,\qquad k=1,2,\ldots,
+\]
+以及
+\[
+  \sum_{k=1}^{\infty}p_k=1.
+\]
+\end{proposition}
+
+\subsubsection{分布函数}
+
+\begin{proposition}{离散型随机变量的分布函数}{prop:discrete-distribution-function}
+离散型随机变量的分布函数为
+\[
+  F(x)=P(X\le x)=\sum_{x_k\le x}P(X=x_k).
+\]
+在概率 \(p_k>0\) 的取值 \(x_k\) 处，分布函数存在第一类跳跃间断点，且
+\[
+  p_k=P(X=x_k)=F(x_k)-F(x_k-0).
+\]
+若取值可递增排列，且 \(x_{k-1}\)、\(x_k\) 为相邻取值，则还可写为
+\begin{align*}
+  p_k&=P(x_{k-1}<X\le x_k)\\
+     &=F(x_k)-F(x_{k-1}).
+\end{align*}
+在取值点之间没有其他取值的区间上，\(F(x)\) 为常数。
+通常所见的有限或无有限聚点的离散分布，其分布函数呈分段阶梯状。
+\end{proposition}
+
+\subsection{常见离散型随机变量}
+
+\subsubsection{0--1 分布（两点分布）}
+
+\begin{definition}{0--1 分布}{def:bernoulli-distribution}
+随机变量 \(X\) 只有 \(0\)、\(1\) 两个可能取值，其分布列为
+\[
+  \begin{array}{c|cc}
+    \hline
+    X&1&0\\
+    \hline
+    P&p&1-p\\
+    \hline
+  \end{array}
+\]
+其中 \(0<p<1\)。称 \(X\) 服从参数为 \(p\) 的\textbf{0--1 分布}，
+也称两点分布，记为 \(X\sim B(1,p)\)。分布列也可写成
+\[
+  P(X=k)=p^k(1-p)^{1-k},\qquad k=0,1.
+\]
+\end{definition}
+
+\subsubsection{二项分布}
+
+\paragraph{\(n\) 重伯努利试验}
+\(n\) 重伯努利试验具有以下特点：
+\begin{enumerate}
+  \item 可独立地进行 \(n\) 次试验，即各次试验的结果互不影响。
+  \item 每次试验仅有两个结果：事件 \(A\) 发生或 \(\overline A\) 发生。
+  \item 每次试验中事件 \(A\) 发生的概率相同，记为
+  \[
+    P(A)=p,\qquad 0<p<1.
+  \]
+\end{enumerate}
+
+\begin{definition}{二项分布}{def:binomial-distribution}
+令随机变量 \(X\) 表示事件 \(A\) 在 \(n\) 重伯努利试验中发生的次数，则
+\[
+  P(X=k)=\binom nk p^k(1-p)^{n-k},
+\]
+其中 \(k=0,1,\ldots,n\)。称 \(X\) 服从参数为 \((n,p)\) 的
+\textbf{二项分布}，记为 \(X\sim B(n,p)\)。
+\end{definition}
+
+对于整数 \(0\le N<n\)，有
+\[
+  P(X>N)=\sum_{k=N+1}^{n}P(X=k).
+\]
+若 \(N<0\)，上述概率为 \(1\)。若 \(N\ge n\)，则为 \(0\)。
+
+\begin{marginfigure}
+  \centering
+  \includegraphics[width=\linewidth]{binomial.png}
+  \caption{不同参数下的二项分布。}
+  \label{fig:binomial-distribution}
+\end{marginfigure}
+
+\paragraph{最可能出现的次数}
+记 \(P_k=P(X=k)\)。若 \(k\) 为二项分布中最可能出现的次数，
+将其与相邻的概率比较。在相应比值有定义时，有
+\[
+  \begin{aligned}
+    \frac{P_{k-1}}{P_k}
+      &=\frac{(1-p)k}{p(n-k+1)}\le1,\\[5pt]
+    \frac{P_k}{P_{k+1}}
+      &=\frac{(1-p)(k+1)}{p(n-k)}\ge1.
+  \end{aligned}
+\]
+由此得到
+\[
+  (n+1)p-1\le k\le(n+1)p,
+  \qquad k\in\set{0,1,\ldots,n}.
+\]
+端点 \(k=0,n\) 只需与存在的相邻项比较。若 \((n+1)p\) 为整数，
+有两个相邻的最可能次数。否则，最可能次数唯一。
+
+\subsubsection{泊松分布}
+
+\begin{theorem}{泊松定理}{thm:poisson-limit}
+设 \(p_n\in[0,1]\)，且
+\[
+  \lim_{n\to\infty}np_n=\lambda>0.
+\]
+则对于每个固定的 \(k=0,1,2,\ldots\)，有
+\[
+  \lim_{n\to\infty}\binom nk p_n^k(1-p_n)^{n-k}
+  =\mathrm e^{-\lambda}\frac{\lambda^k}{k!}.
+\]
+\end{theorem}
+
+\begin{corollary}{固定 \(np_n\) 时的泊松极限}{cor:fixed-poisson-parameter}
+若 \(np_n=\lambda>0\)，且 \(n\) 充分大使 \(p_n\le1\)，
+则定理~\ref{thm:poisson-limit} 中的极限仍成立。
+\end{corollary}
+
+\begin{definition}{泊松分布}{def:poisson-distribution}
+设随机变量 \(X\) 的所有可能取值为 \(0,1,2,\ldots\)，且分布列为
+\[
+  P(X=k)=\mathrm e^{-\lambda}\frac{\lambda^k}{k!},
+  \qquad k=0,1,2,\ldots,
+\]
+其中 \(\lambda>0\)。称 \(X\) 服从参数为 \(\lambda\) 的
+\textbf{泊松分布}，记为 \(X\sim P(\lambda)\) 或 \(X\sim\pi(\lambda)\)。
+\end{definition}
+
+\begin{marginfigure}
+  \centering
+  \includegraphics[width=\linewidth]{poisson.png}
+  \caption{不同参数下的泊松分布。}
+  \label{fig:poisson-distribution}
+\end{marginfigure}
+
+二项分布的极限分布是泊松分布。当 \(n\) 较大而 \(p\) 较小时，
+可以用参数 \(np\) 的泊松分布近似二项分布。常用的经验条件为
+\(n\ge20\)、\(p\le0.05\)。例如，对 \(0\le N<n\)，有
+\begin{align*}
+  P(X>N)&=\sum_{k=N+1}^{n}P(X=k)\\
+    &\approx\sum_{k=N+1}^{\infty}\mathrm e^{-np}\frac{(np)^k}{k!}\\
+    &=1-\sum_{k=0}^{N}\mathrm e^{-np}\frac{(np)^k}{k!}.
+\end{align*}
+
+\subsection{连续型随机变量及其概率密度}
+
+\subsubsection{连续型随机变量的概率密度}
+
+\begin{definition}{连续型随机变量与概率密度}{def:continuous-random-variable}
+设 \(X\) 为随机变量，\(F(x)\) 为它的分布函数。若存在一个非负可积函数
+\(f(x)\)，使得
+\[
+  F(x)=\int_{-\infty}^{x}f(t)\dd t,\qquad x\in\R,
+\]
+则称 \(X\) 为\textbf{连续型随机变量}，\(f(x)\) 为它的
+\textbf{概率密度函数}，简称概率密度或密度函数，也可记为 \(f_X(x)\)。
+\end{definition}
+
+\begin{proposition}{概率密度与连续型分布的性质}{prop:density-properties}
+\begin{enumerate}
+  \item 分布函数 \(F(x)\) 连续。
+  \item 同一随机变量的概率密度不唯一。只要保持非负性，
+  可以在有限个或可列无穷多个点处改变密度的值，而不改变其分布。
+  \item 非负性：\(f(x)\ge0\)。
+  \item 规范性：
+  \[
+    \int_{-\infty}^{+\infty}f(x)\dd x=F(+\infty)=1.
+  \]
+  \item 在 \(f\) 的连续点 \(x\) 处，有 \(f(x)=F'(x)\)。
+  \item 密度描述局部单位长度区间内的概率。在 \(f\) 的连续点
+  \(x_0\) 处，当 \(\Delta x>0\) 很小时，
+  \[
+    P(x_0<X\le x_0+\Delta x)\approx f(x_0)\Delta x.
+  \]
+  \item 对任意实数 \(a\)，有 \(P(X=a)=0\)。
+  \item 对任意实数 \(a<b\)，有
+  \begin{align*}
+    P(a<X\le b)&=P(a\le X\le b)\\
+      &=P(a<X<b)\\
+      &=P(a\le X<b)\\
+      &=\int_a^b f(x)\dd x.
+  \end{align*}
+  此外，
+  \begin{align*}
+    P(X\le b)&=P(X<b)\\
+      &=\int_{-\infty}^{b}f(x)\dd x,\\
+    P(X>a)&=P(X\ge a)\\
+      &=\int_a^{+\infty}f(x)\dd x.
+  \end{align*}
+\end{enumerate}
+\end{proposition}
+
+\subsubsection{常见连续型随机变量的分布}
+
+\paragraph{均匀分布}
+
+\begin{definition}{均匀分布}{def:uniform-distribution}
+若 \(a<b\)，随机变量 \(X\) 的密度函数为
+\[
+  f(x)=\begin{cases}
+    \dfrac{1}{b-a},&a<x<b,\\[4pt]
+    0,&\text{其他},
+  \end{cases}
+\]
+则称 \(X\) 服从区间 \((a,b)\) 上的\textbf{均匀分布}，
+记为 \(X\sim U(a,b)\)。其分布函数为
+\[
+  F(x)=\begin{cases}
+    0,&x<a,\\
+    \dfrac{x-a}{b-a},&a\le x<b,\\[4pt]
+    1,&x\ge b.
+  \end{cases}
+\]
+\end{definition}
+
+\begin{marginfigure}
+  \centering
+  \includegraphics[width=\linewidth]{uniform.png}
+  \caption{均匀分布。}
+  \label{fig:uniform-distribution}
+\end{marginfigure}
+
+\paragraph{指数分布}
+
+\begin{definition}{指数分布}{def:exponential-distribution}
+设 \(\lambda>0\)。若随机变量 \(X\) 的密度函数为
+\[
+  f(x)=\begin{cases}
+    \lambda\mathrm e^{-\lambda x},&x>0,\\
+    0,&x\le0,
+  \end{cases}
+\]
+则称 \(X\) 服从参数为 \(\lambda\) 的\textbf{指数分布}，
+记为 \(X\sim E(\lambda)\)。其分布函数为
+\[
+  F(x)=\begin{cases}
+    0,&x<0,\\
+    1-\mathrm e^{-\lambda x},&x\ge0.
+  \end{cases}
+\]
+\end{definition}
+
+\begin{marginfigure}
+  \centering
+  \includegraphics[width=\linewidth]{exponential.png}
+  \caption{不同参数下的指数分布。}
+  \label{fig:exponential-distribution}
+\end{marginfigure}
+
+对任意 \(0<a<b\)，有
+\[
+  P(a<X<b)=\mathrm e^{-\lambda a}-\mathrm e^{-\lambda b}.
+\]
+
+\begin{proposition}{指数分布的无记忆性}{prop:exponential-memoryless}
+若 \(X\sim E(\lambda)\)，则对于 \(s,t\ge0\)，有
+\[
+  P(X>s+t\mid X>s)=P(X>t).
+\]
+若 \(X\) 表示使用寿命，这意味着已经用了 \(s\) 小时后还能使用
+\(t\) 小时的条件概率，与最初能够使用 \(t\) 小时的概率相同。
+\end{proposition}
+
+% 泊松分布描述的是泊松过程中的到达次数。
+\marginnote{泊松分布与指数分布的关系：在到达率恒定的泊松过程中，
+一段时间内顾客的到达次数服从泊松分布，相邻到达的时间间隔服从指数分布。}
+
+\paragraph{正态分布}
+
+\begin{definition}{正态分布}{def:normal-distribution}
+设 \(\mu\in\R\)、\(\sigma>0\)。若随机变量 \(X\) 的密度函数为
+\[
+  f(x)=\frac{1}{\sqrt{2\pi}\sigma}
+    \exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right),
+  \qquad x\in\R,
+\]
+则称 \(X\) 服从参数为 \(\mu\)、\(\sigma^2\) 的\textbf{正态分布}，
+记为 \(X\sim N(\mu,\sigma^2)\)。
+\end{definition}
+
+\begin{proposition}{正态密度的形状}{prop:normal-density-shape}
+\begin{enumerate}
+  \item 密度曲线关于直线 \(x=\mu\) 对称，即
+  \[
+    f(\mu+x)=f(\mu-x).
+  \]
+  \item \(\sigma\) 是形状参数。\(\sigma\) 越小，曲线越陡。
+  \(\sigma\) 越大，数据越分散，曲线越平缓。
+  \item \(\mu\) 是位置参数，决定对称轴的位置。
+\end{enumerate}
+\end{proposition}
+
+\begin{marginfigure}
+  \centering
+  \includegraphics[width=\linewidth]{normal.png}
+  \caption{不同参数下的正态分布。}
+  \label{fig:normal-distribution}
+\end{marginfigure}
+
+\paragraph{标准正态分布}
+
+\begin{definition}{标准正态分布}{def:standard-normal-distribution}
+\(X\sim N(0,1)\) 称为\textbf{标准正态分布}。其密度函数为
+\[
+  \varphi(x)=\frac{1}{\sqrt{2\pi}}\mathrm e^{-x^2/2},
+  \qquad x\in\R,
+\]
+分布函数为
+\[
+  \Phi(x)=\frac{1}{\sqrt{2\pi}}
+  \int_{-\infty}^{x}\mathrm e^{-t^2/2}\dd t,
+  \qquad x\in\R.
+\]
+\end{definition}
+
+\begin{proposition}{标准正态分布的性质与标准化}{prop:normal-standardization}
+\begin{enumerate}
+  \item 对任意 \(x\in\R\)，有 \(\Phi(-x)=1-\Phi(x)\)。
+  \item 若 \(X\sim N(0,1)\)、\(a\ge0\)，则
+  \[
+    P(\abs X\le a)=2\Phi(a)-1.
+  \]
+  \item 一般正态分布可以通过线性变换转化为标准正态分布。
+  若 \(X\sim N(\mu,\sigma^2)\)，则
+  % 用新的随机变量表示标准化结果。
+  \[
+    Y=\frac{X-\mu}{\sigma}\sim N(0,1).
+  \]
+  \item 一般正态分布的概率可转化为标准正态分布的概率来计算：
+  若 \(X\sim N(\mu,\sigma^2)\)，则
+  \[
+    F_X(x)=\Phi\!\left(\frac{x-\mu}{\sigma}\right).
+  \]
+\end{enumerate}
+\end{proposition}
+
+\subsection{随机变量函数的分布的求解方法}
+
+\subsubsection{离散型随机变量函数的分布}
+
+设 \(Y=g(X)\)，其中 \(X\) 为离散型随机变量。
+求 \(Y\) 的分布列可按以下步骤进行：
+\begin{enumerate}
+  \item 列出 \(X\) 的全部可能取值及其分布列。
+  \item 由 \(Y=g(X)\) 求出 \(Y\) 的全部可能取值。
+  \item 对每个 \(y\)，将所有满足 \(g(x_i)=y\) 的概率相加：
+  \[
+    P(Y=y)=\sum_{x_i:\,g(x_i)=y}P(X=x_i).
+  \]
+\end{enumerate}
+由此得到 \(Y\) 的分布列。
+
+\begin{warning}{相同函数值的概率需要合并}{warn:merge-transformed-probabilities}
+不同的 \(x_i\) 可能对应同一个 \(y\)，此时不能只取其中一项概率，
+而应将它们相加。
+\end{warning}
+
+\subsubsection{连续型随机变量的分布}
+
+设 \(X\) 为连续型随机变量，\(Y=g(X)\)。
+\begin{enumerate}
+  \item 由分布函数的定义写出
+  \[
+    F_Y(y)=P(Y\le y)=P(g(X)\le y).
+  \]
+  \item 将右侧转化为关于 \(X\) 的概率。
+  若 \(g\) 在 \(\R\) 上严格单调递增，则在其值域内
+  \begin{align*}
+    F_Y(y)&=P(X\le g^{-1}(y))\\
+      &=F_X(g^{-1}(y)).
+  \end{align*}
+  若 \(g\) 严格单调递减，则
+  \begin{align*}
+    F_Y(y)&=P(X\ge g^{-1}(y))\\
+      &=1-F_X(g^{-1}(y)).
+  \end{align*}
+  若 \(g\) 不单调，则先用区间表示原像。例如，当 \(y\ge0\) 时，
+  \[
+    P(X^2\le y)=P(-\sqrt y\le X\le\sqrt y).
+  \]
+  \item 将 \(g^{-1}(y)\) 代入 \(F_X\)，并结合值域外的情形，得到
+  完整的分布函数 \(F_Y(y)\)。
+  \item 在密度存在的条件下，对 \(F_Y(y)\) 求导，得到
+  \(Y\) 的密度函数 \(f_Y(y)\)。
+\end{enumerate}
+
+\subsubsection{一般性定理}
+
+\begin{theorem}{单调变换的密度公式}{thm:monotone-density-transform}
+设随机变量 \(X\) 具有概率密度 \(f_X(x)\)，\(x\in\R\)。
+设 \(g:\R\to\R\) 严格单调且连续可导，并且 \(g'(x)\ne0\)。
+令 \(h=g^{-1}\)，则随机变量 \(Y=g(X)\) 的概率密度为
+\[
+  f_Y(y)=\begin{cases}
+    \abs{h'(y)}f_X(h(y)),&\alpha<y<\beta,\\
+    0,&\text{其他},
+  \end{cases}
+\]
+其中
+\begin{align*}
+  \alpha&=\min\set{g(-\infty),g(+\infty)},\\
+  \beta&=\max\set{g(-\infty),g(+\infty)}.
+\end{align*}
+这里 \(g(\pm\infty)\) 表示相应的极限，允许取无穷值。
+\end{theorem}
+% 连续可导与导数非零的条件确保反函数导数可用。

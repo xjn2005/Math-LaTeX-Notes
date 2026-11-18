@@ -1,0 +1,39 @@
+# 尚未完成的实分析笔记，仅保留在本地
+/real-analysis/
+
+# 本机编辑器与工具配置
+/.vscode/
+/.agents/
+/.codex/
+/.aws/
+
+# LaTeX 编译产物，PDF 也只保留在本地
+*.[pP][dD][fF]
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.dvi
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex*
+*.toc
+*.vrb
+*.xdv
+
+# 临时文件
+*~
+*.bak
+*.swp
+.DS_Store
+Thumbs.db

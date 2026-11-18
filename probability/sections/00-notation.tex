@@ -1,0 +1,37 @@
+% !TeX root = ../main.tex
+
+\section*{符号与约定}
+\phantomsection
+\addcontentsline{toc}{section}{符号与约定}
+\label{sec:probability-notation}
+
+\begingroup
+\renewcommand{\arraystretch}{1.5}
+\noindent
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{6.5em}@{\hspace{1.2em}}>{\raggedright\arraybackslash}X@{}}
+  \textsf{\textbf{符号}} & \textsf{\textbf{含义}} \\[0.35em]
+  \(\Omega,\omega\) & 样本空间与样本点。 \\
+  \(\mathcal F\) & 事件域，即样本空间上的 \(\sigma\)-代数。 \\
+  \(P(A)\) & 事件 \(A\) 的概率。 \\
+  \(\overline A\) & 事件 \(A\) 的对立事件，即 \(\Omega\setminus A\)。 \\
+  \(AB\) & 事件的积，即 \(A\cap B\)。 \\
+  \(P(A\mid B)\) & 在 \(B\) 发生的条件下 \(A\) 的条件概率，要求 \(P(B)>0\)。 \\
+  \(F_X,f_X\) & 随机变量 \(X\) 的分布函数与概率密度函数。 \\
+  \(E(X)\) & 数学期望，也称均值。 \\
+  \(D(X)\) & 方差，也记为 \(\operatorname{Var}(X)\)。 \\
+  \(\operatorname{Cov}(X,Y)\) & 随机变量 \(X,Y\) 的协方差。 \\
+  \(\rho_{XY}\) & 随机变量 \(X,Y\) 的相关系数。 \\
+  \(\varphi,\Phi\) & 标准正态分布的密度函数与分布函数。 \\
+  \(\xrightarrow{P}\) & 依概率收敛。 \\
+  \(\xrightarrow{\mathcal D}\) & 依分布收敛。
+\end{tabularx}
+\endgroup
+
+\medskip
+
+正文中 \(\N,\Z,\R\) 分别表示自然数集、整数集和实数集。
+除特别说明外，讨论的随机变量均为实值随机变量。
+
+本笔记说数学期望存在时，通常指 \(E(|X|)<\infty\)。
+
+\clearpage

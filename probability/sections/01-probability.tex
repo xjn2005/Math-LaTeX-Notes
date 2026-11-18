@@ -1,0 +1,309 @@
+% !TeX root = ../main.tex
+
+\section{样本空间、事件和概率}
+\label{sec:probability}
+
+\subsection{样本空间}
+
+\begin{definition}{样本空间与样本点}{def:sample-space}
+一个随机试验 \(E\) 的所有可能结果组成的集合称为该试验的\textbf{样本空间}，
+记为 \(\Omega\)。样本空间中的元素，即 \(E\) 的每个可能结果，
+称为\textbf{样本点}，记为 \(\omega\)。
+\end{definition}
+
+\subsection{事件}
+
+\subsubsection{事件域与 \(\sigma\)-代数}
+
+\begin{definition}{事件域}{def:event-sigma-algebra}
+并非 \(\Omega\) 的每个子集都必须被赋予概率。选取一个集合族 \(\mathcal F\)，
+要求它满足：
+\begin{enumerate}
+  \item \(\Omega\in\mathcal F\)。
+  \item 若 \(A\in\mathcal F\)，则 \(\overline A\in\mathcal F\)。
+  \item 若 \(A_1,A_2,\ldots\in\mathcal F\)，则
+  \[
+    \bigcup_{i=1}^{\infty}A_i\in\mathcal F.
+  \]
+\end{enumerate}
+满足这些条件的 \(\mathcal F\) 称为 \(\Omega\) 上的 \(\sigma\)-代数，
+也称\textbf{事件域}，其中的元素称为\textbf{事件}。
+\end{definition}
+
+直观地说，事件是对随机试验结果的一种描述，它对应于样本空间 \(\Omega\) 的一个子集。
+只要试验结果落在这个子集中，就说明该事件发生了。
+\sidenote{关于 \(\sigma\)-代数的进一步说明，可参阅
+  \href{https://zhuanlan.zhihu.com/p/2068744409760403827}{《可测空间》}。}
+
+\subsubsection{事件之间的关系}
+
+\begin{definition}{事件的关系与运算}{def:event-operations}
+设 \(A,B\in\mathcal F\)。
+\begin{description}
+  \item[子事件] \(A\subseteq B\) 表示 \(A\) 发生必然导致 \(B\) 发生。
+  \item[事件的和]
+  \[
+    A\cup B=\{\omega:\omega\in A\text{ 或 }\omega\in B\}.
+  \]
+  一般地，
+  \[
+    \bigcup_{i=1}^{n}A_i
+    =\{\omega:\text{至少存在一个 }i\text{ 使 }\omega\in A_i\}.
+  \]
+  \item[事件的积]
+  \[
+    A\cap B=AB=\{\omega:\omega\in A\text{ 且 }\omega\in B\}.
+  \]
+  \item[事件的差]
+  \begin{align*}
+    A-B&=\{\omega:\omega\in A\text{ 且 }\omega\notin B\}\\
+       &=A\overline B=A\cap\overline B.
+  \end{align*}
+  \item[互斥事件] \(AB=\varnothing\)，即 \(A\cap B=\varnothing\)。
+  两两互斥事件的并也可记为
+  \[
+    \bigcup_{i=1}^{n}A_i=\sum_{i=1}^{n}A_i.
+  \]
+  \item[对立事件] \(A\) 与 \(\overline A\) 满足
+  \[
+    A\overline A=\varnothing,\qquad A\cup\overline A=\Omega.
+  \]
+\end{description}
+\end{definition}
+
+\subsubsection{事件的运算}
+
+\begin{proposition}{事件运算的基本规律}{prop:event-algebra}
+事件的运算满足下列规律。
+\begin{enumerate}
+  \item \textbf{交换律}：
+  \[
+    A\cup B=B\cup A,\qquad A\cap B=B\cap A.
+  \]
+  \item \textbf{结合律}：
+  \begin{gather*}
+    A\cup(B\cup C)=(A\cup B)\cup C,\\
+    A\cap(B\cap C)=(A\cap B)\cap C.
+  \end{gather*}
+  \item \textbf{分配律}：
+  \begin{gather*}
+    A\cup(B\cap C)=(A\cup B)\cap(A\cup C),\\
+    A\cap(B\cup C)=(A\cap B)\cup(A\cap C).
+  \end{gather*}
+  \item \textbf{德摩根对偶法则}：
+  \begin{gather*}
+    \overline{A\cup B}=\overline A\cap\overline B,\\
+    \overline{A\cap B}=\overline A\cup\overline B.
+  \end{gather*}
+\end{enumerate}
+\end{proposition}
+
+\subsubsection{单调序列的极限}
+
+\begin{definition}{单调事件列的极限}{def:monotone-event-limit}
+若 \(A_1\subseteq A_2\subseteq A_3\subseteq\cdots\)，则称其为单调递增事件列，定义
+\[
+  \lim_{n\to\infty}A_n=\bigcup_{i=1}^{\infty}A_i.
+\]
+若 \(A_1\supseteq A_2\supseteq A_3\supseteq\cdots\)，则称其为单调递减事件列，定义
+\[
+  \lim_{n\to\infty}A_n=\bigcap_{i=1}^{\infty}A_i.
+\]
+\end{definition}
+
+\subsection{概率}
+
+\subsubsection{概率的定义}
+
+\begin{definition}{概率与概率空间}{def:probability-space}
+在可测空间 \((\Omega,\mathcal F)\) 上，若函数
+\(P:\mathcal F\to[0,1]\) 满足下列三条公理，则称 \(P\) 为一个\textbf{概率}：
+\begin{enumerate}
+  \item \textbf{非负性}：对于任意 \(A\in\mathcal F\)，有 \(P(A)\ge0\)。
+  \item \textbf{规范性}：\(P(\Omega)=1\)。
+  \item \textbf{可列可加性}：对于两两互不相交的事件 \(A_1,A_2,\ldots\)，有
+  \[
+    P\left(\bigcup_{i=1}^{\infty}A_i\right)
+    =\sum_{i=1}^{\infty}P(A_i).
+  \]
+\end{enumerate}
+三元组 \((\Omega,\mathcal F,P)\) 称为\textbf{概率空间}。
+\end{definition}
+
+\subsubsection{概率的性质}
+
+\begin{proposition}{概率的基本性质}{prop:probability-properties}
+\begin{enumerate}
+  \item \textbf{空事件的概率为零}：\(P(\varnothing)=0\)。
+  \item \textbf{有限可加性}：若 \(A_1,\ldots,A_n\) 两两互斥，则
+  \[
+    P\left(\bigcup_{i=1}^{n}A_i\right)=\sum_{i=1}^{n}P(A_i).
+  \]
+  \item \textbf{单调性与可减性}：若 \(A\subseteq B\)，则
+  \[
+    P(A)\le P(B),\qquad P(B-A)=P(B)-P(A).
+  \]
+  \item \textbf{对立事件的概率}：\(P(\overline A)=1-P(A)\)。
+  \item \textbf{加法公式}：对于任意事件 \(A,B\)，
+  \[
+    P(A\cup B)=P(A)+P(B)-P(A\cap B).
+  \]
+  对三个事件，有
+  \begin{align*}
+    P(A_1\cup A_2\cup A_3)
+    ={}&P(A_1)+P(A_2)+P(A_3)\\
+       &-P(A_1A_2)-P(A_2A_3)-P(A_1A_3)\\
+       &+P(A_1A_2A_3).
+  \end{align*}
+  对 \(n\) 个事件，容斥公式为
+  \begin{align*}
+    P\left(\bigcup_{i=1}^{n}A_i\right)
+    ={}&\sum_{i=1}^{n}P(A_i)
+        -\sum_{1\le i<j\le n}P(A_iA_j)\\
+       &+\sum_{1\le i<j<k\le n}P(A_iA_jA_k)\\
+       &-\cdots+(-1)^{n-1}P(A_1\cdots A_n).
+  \end{align*}
+\end{enumerate}
+\end{proposition}
+
+\subsubsection{有限样本空间上的概率}
+
+\begin{definition}{古典概型}{def:classical-probability}
+设样本空间 \(\Omega\) 由有限个样本点组成，且每个样本点出现的概率相同。
+则任一事件 \(A\) 的概率等于它包含的样本点数占样本点总数的比例，即
+\[
+  P(A)=\frac{|A|}{|\Omega|}.
+\]
+这里 \(|A|\) 表示 \(A\) 所包含的基本事件个数，\(|\Omega|\) 表示样本点总数。
+\end{definition}
+
+\subsection{条件概率}
+
+\subsubsection{条件概率的定义}
+
+\begin{definition}{条件概率}{def:conditional-probability}
+设 \(A,B\) 是概率空间中的两个事件，且 \(P(B)>0\)。称
+\[
+  P(A\mid B)=\frac{P(AB)}{P(B)}
+\]
+为事件 \(B\) 发生的条件下，事件 \(A\) 发生的\textbf{条件概率}。
+\end{definition}
+
+\subsubsection{乘法公式}
+
+\begin{theorem}{概率的乘法公式}{thm:multiplication-rule}
+% P(AB)=P(B|A)P(A) 要求 P(A)>0。
+对于两个事件 \(A,B\)，若 \(P(A)>0\)，则
+\[
+  P(AB)=P(B\mid A)P(A).
+\]
+等价地，若 \(P(B)>0\)，则 \(P(AB)=P(A\mid B)P(B)\)。
+
+对于三个事件 \(A,B,C\)，若 \(P(AB)>0\)，则
+\[
+  P(ABC)=P(C\mid AB)P(B\mid A)P(A).
+\]
+
+一般地，若 \(P(A_1\cdots A_{n-1})>0\)，则
+\begin{align*}
+  P(A_1\cdots A_n)
+  ={}&P(A_1)P(A_2\mid A_1)\\
+     &\times P(A_3\mid A_1A_2)\cdots\\
+     &\times P(A_n\mid A_1\cdots A_{n-1}).
+\end{align*}
+\end{theorem}
+
+\subsubsection{样本空间的划分}
+
+\begin{definition}{样本空间的划分}{def:partition}
+设 \(A_1,A_2,\ldots\) 是样本空间 \(\Omega\) 中一组概率均大于 \(0\) 的事件，且满足
+\begin{enumerate}
+  \item 事件两两互不相交：
+  \[
+    A_i\cap A_j=\varnothing,\qquad i\ne j,
+  \]
+  \item 事件的并为整个样本空间：
+  \[
+    \bigcup_{i=1}^{\infty}A_i=\Omega.
+  \]
+\end{enumerate}
+则称它们为 \(\Omega\) 的一个\textbf{划分}。有限个事件的划分类似定义。
+\end{definition}
+
+\subsection{全概率公式}
+
+\begin{theorem}{全概率公式}{thm:total-probability}
+设 \(B_1,\ldots,B_n\) 为样本空间 \(\Omega\) 的一个划分，且 \(P(B_i)>0\)。
+对任一事件 \(A\in\mathcal F\)，有
+\[
+  P(A)=\sum_{i=1}^{n}P(A\mid B_i)P(B_i).
+\]
+\end{theorem}
+
+\subsubsection{贝叶斯公式}
+
+\begin{theorem}{贝叶斯公式}{thm:bayes}
+设 \(B_1,\ldots,B_n\) 为样本空间 \(\Omega\) 的一个划分，
+\(P(B_i)>0\)，且事件 \(A\) 满足 \(P(A)>0\)，则
+\[
+  P(B_i\mid A)
+  =\frac{P(A\mid B_i)P(B_i)}
+        {\sum_{j=1}^{n}P(A\mid B_j)P(B_j)},
+\]
+其中 \(i=1,\ldots,n\)。
+\end{theorem}
+
+贝叶斯公式可以从观测结果反推各种可能原因的概率。
+\(P(B_i)\) 称为\textbf{先验概率}，\(P(B_i\mid A)\) 称为\textbf{后验概率}。
+\sidenote{公式给出条件概率的转换关系。仅凭条件概率关系不能确定因果关系。}
+在实际中，\(B,\overline B\) 是一个自然的划分。
+当 \(0<P(B)<1\) 且 \(P(A)>0\) 时，令
+\[
+  L_B=P(A\mid B)P(B),\qquad
+  L_{\overline B}=P(A\mid\overline B)P(\overline B),
+\]
+则二分情形的贝叶斯公式为
+\[
+  P(B\mid A)=\frac{L_B}{L_B+L_{\overline B}}.
+\]
+
+\subsection{独立事件}
+
+\begin{definition}{两个事件相互独立}{def:independent-events}
+设 \(A,B\) 为概率空间中的两个事件，若
+\[
+  P(AB)=P(A)P(B),
+\]
+则称 \(A\) 与 \(B\) \textbf{相互独立}，记为 \(A\perp\!\!\!\perp B\)。
+\end{definition}
+
+\begin{corollary}{独立性的条件概率刻画}{cor:independence-conditioning}
+若 \(P(B)>0\)，则 \(A,B\) 相互独立的充要条件是
+\[
+  P(A\mid B)=P(A).
+\]
+\end{corollary}
+\marginnote{直观上，知道事件 \(B\) 发生，并不改变事件 \(A\) 发生的概率。}
+
+\begin{definition}{一族事件相互独立}{def:mutual-independence}
+设 \(\{A_i:i\in I\}\) 是一族事件。如果对每个有限非空子集 \(J\subseteq I\)，都有
+\[
+  P\left(\bigcap_{i\in J}A_i\right)=\prod_{i\in J}P(A_i),
+\]
+则称这族事件\textbf{相互独立}。
+% 无穷事件族的独立性以任意有限子族表述。
+\end{definition}
+
+\begin{corollary}{独立性与对立事件}{cor:independent-complements}
+下列四种陈述相互等价：
+\begin{enumerate}
+  \item \(A\) 与 \(B\) 相互独立。
+  \item \(A\) 与 \(\overline B\) 相互独立。
+  \item \(\overline A\) 与 \(B\) 相互独立。
+  \item \(\overline A\) 与 \(\overline B\) 相互独立。
+\end{enumerate}
+\end{corollary}
+
+\begin{warning}{独立与互斥}{warn:independence-vs-disjointness}
+若 \(P(A)>0\) 且 \(P(B)>0\)，则独立的事件一定不互斥，互斥的事件一定不独立。
+\end{warning}

@@ -1,0 +1,41 @@
+\RequirePackage{silence}
+\WarningsOff[ifplatform]
+\WarningFilter{xcolor}{Package option `usenames' is obsolete}
+\WarningFilter{latex}{Marginpar on page}
+
+\documentclass[
+  a4paper,
+  justified,
+  nobib,
+  toc
+]{tufte-handout}
+
+\usepackage[fontset=none]{ctex}
+\input{preamble}
+
+\title{概率论笔记}
+\author{徐嘉宁}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+  \noindent
+  本笔记整理了样本空间、事件与概率，随机变量及其分布，多维随机变量，
+  随机变量的数字特征，以及大数定律和中心极限定理，
+  从事件的基本运算出发，逐步讨论随机现象的分布、数量特征与极限规律。
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\input{sections/00-notation}
+\input{sections/01-probability}
+\input{sections/02-random-variables}
+\input{sections/03-multivariate}
+\input{sections/04-numerical-characteristics}
+\input{sections/05-limit-theorems}
+
+\end{document}
