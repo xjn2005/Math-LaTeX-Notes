@@ -1,5 +1,7 @@
 # 数学 LaTeX 笔记使用说明
 
+[![CC BY-NC-SA 4.0](https://www.heartnn.com/imgs/cc/big/by_nc_sa.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en)
+
 ## 环境准备
 
 使用 XeLaTeX 编译，并安装 `latexmk`。
