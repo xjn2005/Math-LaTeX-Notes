@@ -7,8 +7,9 @@
 /.codex/
 /.aws/
 
-# LaTeX 编译产物，PDF 也只保留在本地
+# LaTeX 编译产物，保留已发布的概率论 PDF
 *.[pP][dD][fF]
+!/output/probability.pdf
 *.aux
 *.bbl
 *.bcf

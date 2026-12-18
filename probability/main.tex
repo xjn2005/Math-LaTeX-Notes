@@ -12,21 +12,38 @@
 
 \usepackage[fontset=none]{ctex}
 \input{preamble}
+\newCJKfontfamily\coverkai{AR PL KaitiM GB}
 
-\title{概率论笔记}
+\title{概率论}
 \author{徐嘉宁}
-\date{\today}
+\date{}
 
 \begin{document}
 
-\maketitle
-
-\begin{abstract}
-  \noindent
-  本笔记整理了样本空间、事件与概率，随机变量及其分布，多维随机变量，
-  随机变量的数字特征，以及大数定律和中心极限定理，
-  从事件的基本运算出发，逐步讨论随机现象的分布、数量特征与极限规律。
-\end{abstract}
+\newgeometry{margin=22mm}
+\thispagestyle{empty}
+\begingroup
+  \raggedright
+  \includegraphics[width=\linewidth]{great-wave.jpg}\par
+  \vspace{2mm}
+  {\footnotesize\sffamily\color{theoremgrey}
+    葛饰北斋\enspace《神奈川冲浪里》\hfill
+    \href{https://www.metmuseum.org/art/collection/search/45434}{大都会艺术博物馆藏}\par}
+  \vspace{22mm}
+  {\coverkai\fontsize{46}{54}\selectfont\color{ink}概率论\par}
+  \vspace{7mm}
+  {\coverkai\Large 徐嘉宁\par}
+  \vspace{\baselineskip}
+  {\sffamily\small
+    \href{mailto:2024210214023@stu.hznu.edu.cn}{%
+      \raisebox{-.18em}{\includegraphics[width=1.15em]{email.png}}\enspace
+      2024210214023@stu.hznu.edu.cn}\par
+    \vspace{1mm}
+    \href{https://github.com/xjn2005}{%
+      \raisebox{-.18em}{\includegraphics[width=1.15em]{github.png}}\enspace
+      xjn2005}\par}
+\endgroup
+\restoregeometry
 
 \tableofcontents
 \clearpage
